@@ -1,3 +1,5 @@
 .vscode/
 netlify/
 .env
+pay.js/
+.env

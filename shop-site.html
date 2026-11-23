@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChrisNova Pharmacy LTD</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f4f4f4; text-align: center; margin: 0; }
+    nav { background-color: darkgreen; padding: 15px; }
+    nav a { color: white; text-decoration: none; margin: 0 12px; font-weight: bold; }
+    nav a:hover { color: orange; }
+    .hero { padding: 40px 20px; }
+    h1 { color: darkgreen; font-size: 40px; text-transform: uppercase; }
+    .button { display: inline-block; background-color: darkgreen; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; }
+    .button:hover { background-color: orange; }
+    section { padding: 30px 20px; }
+    .cards, .products { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+    .card, .product { background: white; padding: 25px; border-radius: 12px; width: 200px; border: 2px solid darkgreen; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+    button { background: darkgreen; color: white; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-size: 16px; }
+    button:hover { background: orange; }
+    #cart { background: white; max-width: 450px; margin: 30px auto; padding: 20px; border-radius: 12px; }
+    #cart-list { padding: 0; margin: 0; }
+    #cart-list li { display: flex; justify-content: space-between; align-items: center; list-style: none; padding: 8px 0; border-bottom: 1px solid #eee; }
+    li button { padding: 4px 10px; font-size: 14px; }
+    form { max-width: 400px; margin: 20px auto; }
+    input, textarea { width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; font-size: 16px; }
+    footer { background-color: darkgreen; color: white; padding: 20px; margin-top: 30px; }
+    @media (max-width: 600px) { h1 { font-size: 28px; } }
+    .logo {
+      height: 40px;
+      vertical-align: middle;
+      margin-right: 15px;
+    }
+    .articles {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+#search {
+  max-width: 300px;
+  margin: 0 auto 20px;
+  display: block;
+}
+.article {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  width: 280px;
+  text-align: left;
+  border-top: 4px solid darkgreen;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+.article h3 {
+  color: darkgreen;
+  margin-top: 0;
+}
+.note {
+  font-size: 14px;
+  color: gray;
+  margin-top: 20px;
+}
+.product-img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+#thanks {
+    display: none;
+}
+#thanks:target {
+    display: block;
+}
+@media (max-width: 600px) {
+  .products, .cards, .articles {
+    flex-direction: column;
+    align-items: center;
+  }
+  .product, .card, .article {
+    width: 100%;
+    max-width: 320px;
+  }
+  #cart {
+    width: 90%;
+  }
+  nav a {
+    margin: 0 6px;
+    font-size: 14px;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <nav>
+    <img src="logo.jpg.png" alt="ChrisNova Pharmacy logo" class="logo">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#shop">Shop</a>
+            <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="hero" id="home">
+    <h1>ChrisNova Pharmacy LTD</h1>
+    <p>Your health is our top priority and we are here to help you stay healthy.</p>
+    <a class="button" href="#shop">Visit Our Shop</a>
+  </div>
+
+  <section id="about">
+    <h2>About Us</h2>
+    <p>We have a certified pharmacist and nurses that will attend to you.</p>
+    <div class="cards">
+      <div class="card"><h3>Prescriptions</h3><p>Quick and safe refills.</p></div>
+      <div class="card"><h3>Consultations</h3><p>Talk to our pharmacist and nurses.</p></div>
+    </div>
+  </section>
+
+  <section id="tips">
+  <h2>Health Tips</h2>
+  <div class="cards">
+    <div class="card"><h3>Stay Hydrated</h3><p>Drink enough water through the day, especially in hot weather.</p></div>
+    <div class="card"><h3>Use Medicines Safely</h3><p>Always follow the label or your pharmacist's advice.</p></div>
+    <div class="card"><h3>Know When to Ask</h3><p>Not sure about a medicine? Ask our pharmacist.</p></div>
+  </div>
+</section>
+
+  <p class="note">This information is general and does not replace advice from a doctor or pharmacist.</p>
+</section>
+
+  <section id="shop">
+    <h2>Our Shop</h2>
+    <input type="text" id="search" placeholder="search products..." oninput="filterProducts()">
+    <div class="products">
+      <div class="product">
+        <img src="paracetamol.jpg.jpg" alt="Paracetamol Pack" class="product-img">
+        <h3>Paracetamol</h3>
+        <p>₦500</p>
+        <button onclick="addToCart('Paracetamol', 500)">Add to cart</button>
+      </div>
+      <div class="product">
+        <img src="vitamin.jpg.webp" alt="Vitamin C Pack" class="product-img">
+        <h3>Vitamin C</h3>
+        <p>₦1200</p>
+        <button onclick="addToCart('Vitamin C', 1200)">Add to cart</button>
+      </div>
+      <div class="product">
+        <img src="sanitizer.jpg.jpg" alt="Hand Sanitizer" class="product-img">
+        <h3>Hand Sanitizer</h3>
+        <p>₦800</p>
+        <button onclick="addToCart('Hand Sanitizer', 800)">Add to cart</button>
+      </div>
+
+    <div id="cart">
+      <h2>Your Cart</h2>
+      <ul id="cart-list"></ul>
+      <p>Items: <span id="count">0</span></p>
+      <p>Total: ₦<span id="total">0</span></p>
+      <button onclick="clearCart()">Clear cart</button>
+      <button type="button" onclick="payNow()">Pay Now</button>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Phone: 07070403986</p>
+    <p>Email: chrisnovapharmacyltd@gmail.com</p>
+    <a href="#tips">Tips</a>
+
+ <form action="https://formspree.io/f/mgaabyvo" method="POST" onsubmit="return checkOrder()">
+   <input type="text" name="name" placeholder="Your name" required>
+   <input type="tel" name="phone" placeholder="Phone number" required>
+   <input type="email" name="email" placeholder="Your email" required>
+   <textarea name="address" rows="2" placeholder="Delivery address" required></textarea>
+   <textarea name="message" rows="3" placeholder="Extra notes (optional)"></textarea>
+   <input type="hidden" name="order" id="order">
+   <input type="hidden" name="total" id="order-total">
+   <button type="submit">Send Order</button>
+</form>
+            
+<section id="thanks">
+   <h2>Thank you for your order!</h2>
+   <p>We have received your order. Our Team will contact you shortly to confirm and arrange payment</p>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 ChrisNova Pharmacy LTD. All rights reserved.</p>
+  </footer>
+
+  <script>
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  function addToCart(name, price) {
+    let found = cart.find(function (item) { return item.name === name; });
+    if (found) { found.qty = found.qty + 1; }
+    else { cart.push({ name: name, price: price, qty: 1 }); }
+    showCart();
+  }
+
+  function removeItem(index) {
+    if (cart[index].qty > 1) { cart[index].qty = cart[index].qty - 1; }
+    else { cart.splice(index, 1); }
+    showCart();
+  }
+
+  function clearCart() {
+    cart = [];
+    showCart();
+  }
+
+  function filterProducts() {
+    let word = document.getElementById("search").value.toLowerCase();
+    let products = document.querySelectorAll(".product");
+    for (let i = 0; i < products.length; i++) {
+      let name = products[i].querySelector("h3").textContent.toLowerCase();
+      products[i].style.display = name.includes(word) ? "" : "none";
+    }
+  }
+
+  function showCart() {
+    let list = document.getElementById("cart-list");
+    list.innerHTML = "";
+    let total = 0;
+    let count = 0;
+    for (let i = 0; i < cart.length; i++) {
+      let lineTotal = cart[i].price * cart[i].qty;
+      list.innerHTML += "<li><span>" + cart[i].name + " x" + cart[i].qty + " - ₦" + lineTotal +
+        "</span><button onclick='removeItem(" + i + ")'>Remove</button></li>";
+      total = total + lineTotal;
+      count = count + cart[i].qty;
+    }
+    document.getElementById("count").textContent = count;
+    document.getElementById("total").textContent = total;
+    localStorage.setItem("cart", JSON.stringify(cart));
+  }
+
+  function fillOrder() {
+    let text = "";
+    let total = 0;
+    for (let i = 0; i < cart.length; i++) {
+      let line = cart[i].price * cart[i].qty;
+      text += cart[i].name + " x" + cart[i].qty + " = ₦" + line + "\n";
+      total += line;
+    }
+    if (cart.length === 0) { text = "Cart is empty"; }
+    document.getElementById("order").value = text;
+    document.getElementById("order-total").value = "₦" + total;
+  }
+
+  function checkOrder() {
+    let email = document.querySelector('input[name="email"]').value;
+    let phone = document.querySelector('input[name="phone"]').value;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      alert("Please enter a valid email address, like name@gmail.com");
+      return false;
+    }
+    if (!/^0\d{10}$/.test(phone)) {
+      alert("Please enter an 11-digit phone number, like 07070403986");
+      return false;
+    }
+    fillOrder();
+    return true;
+  }
+
+  async function payNow() {
+    if (cart.length === 0) {
+      alert("Your cart is empty");
+      return;
+    }
+    let name = document.querySelector('input[name="name"]').value;
+    let phone = document.querySelector('input[name="phone"]').value;
+    let address = document.querySelector('textarea[name="address"]').value;
+    let email = document.querySelector('input[name="email"]').value;
+    if (!name || !phone || !address || !email) {
+      alert("Please fill in your name, phone, email and delivery address first");
+      return;
+    }
+    let items = cart.map(function (item) {
+      return { name: item.name, qty: item.qty };
+    });
+    let res = await fetch("/.netlify/functions/pay", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email, items: items })
+    });
+    let data = await res.json();
+    if (!res.ok) {
+      alert("Could not start payment. Please try again.");
+      return;
+    }
+    let popup = new PaystackPop();
+    popup.resumeTransaction(data.access_code, {
+      onSuccess: function (transaction) {
+        fillOrder();
+        let form = document.querySelector("form");
+        let formData = new FormData(form);
+        formData.append("payment_ref", transaction.reference);
+        fetch(form.action, {
+          method: "POST",
+          body: formData,
+          headers: { "Accept": "application/json" }
+        });
+        alert("Payment successful! Reference: " + transaction.reference);
+        cart = [];
+        showCart();
+      },
+      onCancel: function () {
+        alert("Payment cancelled");
+      }
+    });
+  }
+
+  showCart();
+</script>
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+
+
+</body>
+</html>

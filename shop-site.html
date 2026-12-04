@@ -194,13 +194,14 @@
   <section id="contact">
     <h2>Contact</h2>
     <p>Phone: 07070403986</p>
+    <p id="phone-error" style="color: red; front-size: 14px; margin: -8px 0 10px;"></p>
     <p><a class="button" href="https://www.google.com/maps/search/?api=1&query=ChrisNova+Pharmacy+Sapele delta state" target="_blank">Find us on Google Maps</a></p>
     <p>Email: chrisnovapharmacyltd@gmail.com</p>
     <a href="#tips">Tips</a>
 
  <form action="https://formspree.io/f/mgaabyvo" method="POST" onsubmit="return checkOrder()">
    <input type="text" name="name" placeholder="Your name" required>
-   <input type="tel" name="phone" placeholder="Phone number" required>
+   <input type="tel" name="phone" placeholder="Phone number" required oninput="checkPhoneLive()">
    <input type="email" name="email" placeholder="Your email" required>
    <textarea name="address" rows="2" placeholder="Delivery address" required></textarea>
    <textarea name="message" rows="3" placeholder="Extra notes (optional)"></textarea>
@@ -367,6 +368,17 @@ function sortProducts(by) {
     return priceA - priceB;
   });
   items.forEach(function (item) { container.appendChild(item); });
+}
+function checkPhoneLive() {
+  let phone = document.querySelector('input[name="phone"]').value;
+  let message = document.getElementById("phone-error");
+  if (phone === "") {
+    message.textContent = "";
+  } else if (!/^0\d{10}$/.test(phone)) {
+    message.textContent = "Phone must be 11 digits and start with 0";
+  } else {
+    message.textContent = "";
+  }
 }
   showCart();
 </script>

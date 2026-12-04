@@ -146,6 +146,10 @@
   <section id="shop">
     <h2>Our Shop</h2>
     <input type="text" id="search" placeholder="search products..." oninput="filterProducts()">
+    <div style="margin-bottom: 15px;">
+      <button type="button" onclick="sortProducts('name')">Sort by name</button>
+      <button type="button" onclick="sortProducts('price')">Sort by price</button>
+    </div>
     <div class="products">
       <div class="product">
         <img src="paracetamol.jpg.jpg" alt="Paracetamol Pack" class="product-img">
@@ -350,6 +354,19 @@ function orderWhatsApp() {
   }
   text += "Total: N" + total;
   window.open("https://wa.me/2347070403986?text=" + text, "_blank");
+}
+function sortProducts(by) {
+  let container = document.querySelector(".products");
+  let items = Array.from(container.querySelectorAll(".product"));
+  items.sort(function (a, b) {
+    if (by === "name") {
+      return a.querySelector("h3").textContent.localeCompare(b.querySelector("h3").textContent);
+    }
+    let priceA = parseInt(a.querySelector("p").textContent.replace(/\D/g, ""));
+    let priceB = parseInt(b.querySelector("p").textContent.replace(/\D/g, ""));
+    return priceA - priceB;
+  });
+  items.forEach(function (item) { container.appendChild(item); });
 }
   showCart();
 </script>

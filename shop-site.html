@@ -173,6 +173,7 @@
       <p>Total: ₦<span id="total">0</span></p>
       <button onclick="clearCart()">Clear cart</button>
       <button type="button" onclick="payNow()">Pay Now</button>
+      <button type="button" onclick="orderWhatsApp()">Order on WhatsApp</button>
     </div>
   </section>
 
@@ -335,7 +336,21 @@
       }
     });
   }
-
+function orderWhatsApp() {
+  if (cart.length === 0) {
+    alert("Your cart is empty");
+    return;
+  }
+  let text = "Hello ChrisNova Pharmacy, I would like to order:%0A";
+  let total = 0;
+  for (let i = 0; i < cart.length; i++) {
+    let line = cart[i].price * cart[i].qty;
+    text += "- " + cart[i].name + " x" + cart[i].qty + " = N" + line + "%0A";
+    total += line;
+  }
+  text += "Total: N" + total;
+  window.open("https://wa.me/2347070403986?text=" + text, "_blank");
+}
   showCart();
 </script>
   <script src="https://js.paystack.co/v1/inline.js"></script>

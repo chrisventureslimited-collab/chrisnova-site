@@ -252,9 +252,12 @@
   }
 
   function clearCart() {
-    cart = [];
-    showCart();
+  if (!confirm("Are you sure you want to clear your cart?")) {
+    return;
   }
+  cart = [];
+  showCart();
+}
 
   function filterProducts() {
     let word = document.getElementById("search").value.toLowerCase();

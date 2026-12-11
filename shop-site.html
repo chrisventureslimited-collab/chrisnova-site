@@ -116,18 +116,93 @@
     font-size: 14px;
   }
 }
+.menu-toggle {
+  display: none;
+  background: none;
+  color: white;
+  font-size: 26px;
+  border: none;
+  cursor: pointer;
+}
+.nav-links.open {
+  display: block;
+}
+@media (max-width: 600px) {
+  .menu-toggle {
+    display: inline-block;
+  }
+  .nav-links {
+    display: none;
+    padding-top: 10px;
+  }
+}
+/* Final nav layout: toggle on the left, logo next, links in a row */
+nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 10px 15px;
+}
+.menu-toggle,
+.menu-toggle:hover {
+  display: none;
+  background: none;
+  color: white;
+  font-size: 28px;
+  padding: 0 10px 0 0;
+  margin: 0;
+  border: none;
+  cursor: pointer;
+}
+.logo {
+  height: 40px;
+  margin: 0 15px 0 0;
+  order: 1;
+}
+.nav-links {
+  display: flex;
+  gap: 15px;
+  margin-left: auto;
+  order: 2;
+}
+.nav-links a {
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .menu-toggle {
+    display: block;
+    order: 0;
+  }
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    order: 3;
+    margin-left: 0;
+    gap: 0;
+  }
+  .nav-links.open {
+    display: flex;
+  }
+  .nav-links a {
+    padding: 10px 0;
+  }
+}
   </style>
 </head>
 <body>
 
-  <nav>
-    <img src="logo.jpg.png" alt="ChrisNova Pharmacy logo" class="logo">
+ <nav>
+  <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+  <img src="logo.jpg.png" alt="ChrisNova Pharmacy logo" class="logo">
+  <div class="nav-links" id="nav-links">
     <a href="#home">Home</a>
     <a href="#about">About</a>
     <a href="#shop">Shop</a>
     <a href="#hours">Hours</a>
-            <a href="#contact">Contact</a>
-  </nav>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
 
   <div class="hero" id="home">
     <h1>ChrisNova Pharmacy LTD</h1>
@@ -422,6 +497,9 @@ function checkPhoneLive() {
   } else {
     message.textContent = "";
   }
+}
+function toggleMenu() {
+  document.getElementById("nav-links").classList.toggle("open");
 }
   showCart();
 </script>

@@ -197,12 +197,13 @@
     <p id="phone-error" style="color: red; front-size: 14px; margin: -8px 0 10px;"></p>
     <p><a class="button" href="https://www.google.com/maps/search/?api=1&query=ChrisNova+Pharmacy+Sapele delta state" target="_blank">Find us on Google Maps</a></p>
     <p>Email: chrisnovapharmacyltd@gmail.com</p>
+    <p id="email-error" style="color: red; font-size: 14px; margin: -8px 0 10px;"></p>
     <a href="#tips">Tips</a>
 
  <form action="https://formspree.io/f/mgaabyvo" method="POST" onsubmit="return checkOrder()">
    <input type="text" name="name" placeholder="Your name" required>
    <input type="tel" name="phone" placeholder="Phone number" required oninput="checkPhoneLive()">
-   <input type="email" name="email" placeholder="Your email" required>
+   <input type="email" name="email" placeholder="Your email" required oninput="checkEmailLive()">
    <textarea name="address" rows="2" placeholder="Delivery address" required></textarea>
    <textarea name="message" rows="3" placeholder="Extra notes (optional)"></textarea>
    <input type="hidden" name="order" id="order">
@@ -293,6 +294,17 @@
     fillOrder();
     return true;
   }
+  function checkEmailLive() {
+  let email = document.querySelector('input[name="email"]').value;
+  let message = document.getElementById("email-error");
+  if (email === "") {
+    message.textContent = "";
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    message.textContent = "Please enter a valid email, like name@gmail.com";
+  } else {
+    message.textContent = "";
+  }
+}
 
   async function payNow() {
     if (cart.length === 0) {
